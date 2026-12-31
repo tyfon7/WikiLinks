@@ -1,11 +1,12 @@
 ﻿using BepInEx;
+using BepInEx.Unity.IL2CPP;
 
 namespace WikiLinks
 {
-    [BepInPlugin("com.tyfon.wikilinks", PluginInfo.PLUGIN_NAME, PluginInfo.PLUGIN_VERSION)]
-    public class Plugin : BaseUnityPlugin
+    [BepInPlugin(PluginInfo.PLUGIN_GUID, PluginInfo.PLUGIN_NAME, PluginInfo.PLUGIN_VERSION)]
+    public class Plugin : BasePlugin
     {
-        public void Awake()
+        public override void Load()
         {
             Settings.Init(Config);
 

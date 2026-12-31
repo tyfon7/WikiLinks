@@ -1,11 +1,10 @@
 using System.Reflection;
 using EFT;
-using EFT.GlobalEvents;
 using EFT.Quests;
 using EFT.UI;
 using EFT.Utilities;
 using HarmonyLib;
-using SPT.Reflection.Patching;
+using SPTushonka.Reflection.Patching;
 using UnityEngine;
 using UnityEngine.UI;
 

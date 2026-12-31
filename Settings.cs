@@ -13,6 +13,7 @@ namespace WikiLinks
         public static ConfigEntry<bool> EnableQuestButton { get; set; }
         public static ConfigEntry<bool> UseLocalizedLinks { get; set; }
         public static ConfigEntry<bool> UseWayback { get; set; }
+        public static ConfigEntry<string> WaybackDate { get; set; }
 
         public static void Init(ConfigFile config)
         {
@@ -51,7 +52,16 @@ namespace WikiLinks
                 "Use Wayback Machine",
                 false,
                 new ConfigDescription(
-                    "Use the Wayback Machine to get a link to the page as it was on the beta version of the game. This also takes slightly longer to open the webpage.",
+                    "Use the Wayback Machine to get a link to the page as it was on the date set below. This also takes slightly longer to open the webpage.",
+                    null,
+                    new ConfigurationManagerAttributes { })));
+
+            configEntries.Add(WaybackDate = config.Bind(
+                GeneralSection,
+                "Wayback Machine Date",
+                "2026-11-24", // Patch 1.3.5
+                new ConfigDescription(
+                    "The date to use for the Wayback Machine, as YYYY-MM-DD. Links go to the saved page closest to this date. If the date isn't valid, the default is used.",
                     null,
                     new ConfigurationManagerAttributes { })));
 

@@ -13,7 +13,7 @@ The Wiki supports many languages, but many pages only exist in English. By defau
 
 ### Wayback Machine
 
-The wiki is for the live version of the game, and is increasinly out of sync with SPT. One way to address this is to use archive.org's Wayback Machine to view an old version of the wiki. You can enable this in the F12 menu. Note that this takes a little longer due to the need to query archive.org for the correct version of the page. Thanks to @bushtail for this idea and implementation!
+The wiki is for the live version of the game, and is increasinly out of sync with SPT. One way to address this is to use archive.org's Wayback Machine to view an old version of the wiki. You can enable this in the F12 menu. Note that this takes a little longer due to the need to query archive.org for the correct version of the page. By default it looks for the page as it was on 2026-11-24, when patch 1.3.5 was released, and you can change the date in the same menu. Thanks to @bushtail for this idea and implementation!
 
 ### Redirect registry
 

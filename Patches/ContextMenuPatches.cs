@@ -1,12 +1,11 @@
 using System;
-using System.Linq;
 using System.Reflection;
 using EFT;
 using EFT.InventoryLogic;
 using EFT.UI;
 using EFT.Utilities;
 using HarmonyLib;
-using SPT.Reflection.Patching;
+using SPTushonka.Reflection.Patching;
 using UnityEngine;
 
 namespace WikiLinks;
@@ -49,7 +48,10 @@ public static class ContextMenuPatches
             }
 
             var text = $"{"OPEN".Localized()} WIKI";
-            __result._dynamicInteractions["OPEN WIKI"] = new DynamicContextInteraction("OPEN WIKI", text, () => _ = Url.OpenWiki(item.TemplateId), ResourcesCache.Pop<Sprite>("Characteristics/Icons/Inspect"));
+            __result._dynamicInteractions["OPEN WIKI"] = new DynamicContextInteraction(
+                "OPEN WIKI",
+                text,
+                new Action(() => _ = Url.OpenWiki(item.TemplateId)), ResourcesCache.Pop<Sprite>("Characteristics/Icons/Inspect"), null, null);
         }
     }
 
@@ -60,7 +62,7 @@ public static class ContextMenuPatches
             return AccessTools.Method(
                 typeof(InteractionButtonsContainer),
                 nameof(InteractionButtonsContainer.CreateContextButton),
-                [typeof(string), typeof(string), typeof(SimpleContextMenuButton), typeof(RectTransform), typeof(Sprite), typeof(Action), typeof(Action), typeof(bool), typeof(bool)]);
+                [typeof(string), typeof(string), typeof(SimpleContextMenuButton), typeof(RectTransform), typeof(Sprite), typeof(Il2CppSystem.Action), typeof(Il2CppSystem.Action), typeof(bool), typeof(bool)]);
         }
 
         [PatchPrefix]
@@ -87,7 +89,10 @@ public static class ContextMenuPatches
             foreach (var targetName in Targets)
             {
                 var targetButton = parent.Find(targetName);
-                if (!targetButton || !targetButton.gameObject.activeInHierarchy) { continue; }
+                if (!targetButton || !targetButton.gameObject.activeInHierarchy)
+                {
+                    continue;
+                }
 
                 targetIndex = targetButton.GetSiblingIndex();
                 break;
